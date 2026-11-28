@@ -19,6 +19,7 @@ import (
 	plugin "github.com/hashicorp/go-plugin"
 
 	"github.com/opentofu/opentofu/internal/addrs"
+	archiveProvider "github.com/opentofu/opentofu/internal/builtin/providers/archive"
 	awsProvider "github.com/opentofu/opentofu/internal/builtin/providers/aws"
 	terraformProvider "github.com/opentofu/opentofu/internal/builtin/providers/tf"
 	"github.com/opentofu/opentofu/internal/getproviders"
@@ -339,6 +340,10 @@ func (m *Meta) providerFactories() (map[addrs.Provider]providers.Factory, error)
 	// 既定のアドレス（registry.opentofu.org/hashicorp/aws）にこれを載せる
 	factories[addrs.NewDefaultProvider("aws")] = func() (providers.Interface, error) {
 		return awsProvider.NewProvider(), nil
+	}
+	// 同梱の archive provider。Lambda の関数を zip にする data "archive_file" を持つ
+	factories[addrs.NewDefaultProvider("archive")] = func() (providers.Interface, error) {
+		return archiveProvider.NewProvider(), nil
 	}
 
 	var err error
